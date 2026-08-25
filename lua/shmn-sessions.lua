@@ -46,7 +46,7 @@ M.setup = function(user_configuration)
 		})
 
 		vim.api.nvim_create_user_command("ShmnSaveSession", function()
-			local save_file = M.save_session()
+			local save_file = session_path()
 			vim.notify("Saved session in %s", save_file)
 		end, { desc = "Save current session" })
 
