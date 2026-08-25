@@ -16,7 +16,7 @@ end
 
 M.save_session = function()
 	local save_file = session_path()
-	if configuration.enabled then
+	if configuration.enabled and next(vim.fn.argv()) == nil then
 		vim.cmd(string.format("mksession! %s", save_file))
 	end
 	return save_file
@@ -24,7 +24,7 @@ end
 
 M.restore_session = function()
 	local save_file = session_path()
-	if configuration.enabled then
+	if configuration.enabled and next(vim.fn.argv()) == nil then
 		if vim.uv.fs_stat(save_file) then
 			vim.cmd.source(save_file)
 			return true
