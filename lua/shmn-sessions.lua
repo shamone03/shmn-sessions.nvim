@@ -27,12 +27,12 @@ M.restore_session = function()
 	if configuration.enabled then
 		if vim.uv.fs_stat(save_file) then
 			vim.cmd.source(save_file)
-            return true
+			return true
 		else
 			vim.notify("No session found")
 		end
 	end
-    return false
+	return false
 end
 
 ---@param user_configuration ShmnSessionConfiguration | nil
@@ -46,8 +46,8 @@ M.setup = function(user_configuration)
 		})
 
 		vim.api.nvim_create_user_command("ShmnSaveSession", function()
-			local save_file = session_path()
-			vim.notify("Saved session in %s", save_file)
+			M.save_session()
+			vim.notify("Saved session")
 		end, { desc = "Save current session" })
 
 		vim.api.nvim_create_user_command("ShmnRestoreSession", function()
