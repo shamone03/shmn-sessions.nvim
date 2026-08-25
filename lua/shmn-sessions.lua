@@ -29,7 +29,7 @@ M.restore_session = function()
 			vim.cmd.source(save_file)
 			return true
 		else
-			vim.notify("No session found")
+			return false
 		end
 	end
 	return false
