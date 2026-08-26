@@ -39,9 +39,9 @@ end
 M.setup = function(user_configuration)
 	configuration = vim.tbl_deep_extend("force", configuration, user_configuration or {})
 	if configuration.enabled then
-        vim.fs.mkdir(configuration.save_path, {
-            parents = true
-        })
+		if not vim.fn.mkdir(configuration.save_path, "p") then
+			vim.notify("Could not create sessions directory")
+		end
 
 		vim.api.nvim_create_autocmd("VimLeavePre", {
 			callback = M.save_session,
