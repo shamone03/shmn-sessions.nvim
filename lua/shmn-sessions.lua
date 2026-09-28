@@ -16,7 +16,7 @@ end
 
 M.save_session = function()
 	local save_file = session_path()
-	if configuration.enabled and next(vim.fn.argv()) == nil then
+	if configuration.enabled and next(vim.fn.argv()) == nil and vim.bo.buftype ~= "nofile" then
 		vim.cmd(string.format("mksession! %s", save_file))
 	end
 	return save_file
